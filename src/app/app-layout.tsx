@@ -4,7 +4,6 @@ import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Sidebar from '@/components/Sidebar';
-import { useSidebarStore } from '@/store/sidebarStore';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -14,7 +13,6 @@ export default function AppLayout({ children }: AppLayoutProps) {
   const { isAuthenticated, user, logout } = useAuth();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);
-  const { isOpen } = useSidebarStore();
 
   useEffect(() => {
     if (!isAuthenticated) {

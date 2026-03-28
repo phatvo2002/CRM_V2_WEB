@@ -1,110 +1,259 @@
 'use client';
 
-import { useState } from 'react';
+import React from 'react';
+import DataTable from '@/components/DataTable';
+import { ColumnDef } from '@tanstack/react-table';
+
+interface Customer {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  status: 'active' | 'inactive' | 'pending';
+  value: string;
+  createdAt: string;
+}
+
+// Sample data
+const sampleData: Customer[] = [
+  {
+    id: '1',
+    name: 'Công ty A',
+    email: 'contact@companya.com',
+    phone: '0901234567',
+    status: 'active',
+    value: '$50,000',
+    createdAt: '2026-01-15',
+  },
+  {
+    id: '2',
+    name: 'Công ty B',
+    email: 'contact@companyb.com',
+    phone: '0902345678',
+    status: 'active',
+    value: '$75,000',
+    createdAt: '2026-02-10',
+  },
+  {
+    id: '3',
+    name: 'Công ty C',
+    email: 'contact@companyc.com',
+    phone: '0903456789',
+    status: 'pending',
+    value: '$30,000',
+    createdAt: '2026-03-01',
+  },
+  {
+    id: '4',
+    name: 'Công ty D',
+    email: 'contact@companyd.com',
+    phone: '0904567890',
+    status: 'inactive',
+    value: '$120,000',
+    createdAt: '2025-12-20',
+  },
+  {
+    id: '5',
+    name: 'Công ty E',
+    email: 'contact@companye.com',
+    phone: '0905678901',
+    status: 'active',
+    value: '$45,000',
+    createdAt: '2026-03-05',
+  },
+  {
+    id: '6',
+    name: 'Công ty F',
+    email: 'contact@companyf.com',
+    phone: '0906789012',
+    status: 'active',
+    value: '$65,000',
+    createdAt: '2026-02-25',
+  },
+  {
+    id: '7',
+    name: 'Công ty G',
+    email: 'contact@companyg.com',
+    phone: '0907890123',
+    status: 'pending',
+    value: '$40,000',
+    createdAt: '2026-03-10',
+  },
+  {
+    id: '8',
+    name: 'Công ty H',
+    email: 'contact@companyh.com',
+    phone: '0908901234',
+    status: 'inactive',
+    value: '$20,000',
+    createdAt: '2025-11-30',
+  },
+  {
+    id: '9',
+    name: 'Công ty I',
+    email: 'contact@companyi.com',
+    phone: '0909012345',
+    status: 'active',
+    value: '$55,000',
+    createdAt: '2026-01-20',
+  },
+  {
+    id: '10',
+    name: 'Công ty J',
+    email: 'contact@companyj.com',
+    phone: '0900123456',
+    status: 'active',
+    value: '$85,000',
+    createdAt: '2026-03-15',
+  },
+  {
+    id: '11',
+    name: 'Công ty K',
+    email: 'contact@companyk.com',
+    phone: '0901234560',
+    status: 'pending',
+    value: '$35,000',
+    createdAt: '2026-03-12',
+  },
+  {
+    id: '12',
+    name: 'Công ty L',
+    email: 'contact@companyl.com',
+    phone: '0902234567',
+    status: 'active',
+    value: '$70,000',
+    createdAt: '2026-02-28',
+  },
+];
+
+const columns: ColumnDef<Customer>[] = [
+  {
+    accessorKey: 'name',
+    header: 'Tên Công Ty',
+    cell: (info) => (
+      <div className="font-medium text-gray-900">{String(info.getValue())}</div>
+    ),
+  },
+  {
+    accessorKey: 'email',
+    header: 'Email',
+    cell: (info) => (
+      <a
+        href={`mailto:${String(info.getValue())}`}
+        className="text-blue-600 hover:underline text-sm"
+      >
+        {String(info.getValue())}
+      </a>
+    ),
+  },
+  {
+    accessorKey: 'phone',
+    header: 'Điện Thoại',
+    cell: (info) => (
+      <a
+        href={`tel:${String(info.getValue())}`}
+        className="text-blue-600 hover:underline"
+      >
+        {String(info.getValue())}
+      </a>
+    ),
+  },
+  {
+    accessorKey: 'status',
+    header: 'Trạng Thái',
+    cell: (info) => {
+      const status = String(info.getValue());
+      const statusLabel = {
+        active: 'Hoạt Động',
+        inactive: 'Không Hoạt Động',
+        pending: 'Đang Chờ',
+      };
+      const statusColors = {
+        active: 'bg-green-100 text-green-800',
+        inactive: 'bg-red-100 text-red-800',
+        pending: 'bg-yellow-100 text-yellow-800',
+      };
+      return (
+        <span
+          className={`px-2.5 py-1 rounded-full text-xs font-medium ${
+            statusColors[status as keyof typeof statusColors]
+          }`}
+          >
+          {statusLabel[status as keyof typeof statusLabel]}
+        </span>
+      );
+    },
+  },
+  {
+    accessorKey: 'value',
+    header: 'Giá Trị',
+    cell: (info) => (
+      <div className="font-semibold text-gray-900">{String(info.getValue())}</div>
+    ),
+  },
+  {
+    accessorKey: 'createdAt',
+    header: 'Ngày Tạo',
+    cell: (info) => {
+      const date = new Date(info.getValue() as string);
+      return date.toLocaleDateString('vi-VN');
+    },
+  },
+  {
+    id: 'actions',
+    header: 'Hành Động',
+    cell: (info) => (
+      <div className="flex gap-2">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            console.log('Edit:', info.row.original);
+          }}
+          className="px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 text-xs font-medium"
+        >
+          Sửa
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            console.log('Delete:', info.row.original);
+          }}
+          className="px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200 text-xs font-medium"
+        >
+          Xóa
+        </button>
+      </div>
+    ),
+  },
+];
 
 export default function CustomersPage() {
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const customers = [
-    { id: 1, name: 'Công ty A', email: 'contact@companya.com', phone: '(123) 456-7890', status: 'active', revenue: '$50K' },
-    { id: 2, name: 'Công ty B', email: 'contact@companyb.com', phone: '(123) 456-7891', status: 'active', revenue: '$75K' },
-    { id: 3, name: 'Công ty C', email: 'contact@companyc.com', phone: '(123) 456-7892', status: 'potential', revenue: '$30K' },
-    { id: 4, name: 'Công ty D', email: 'contact@companyd.com', phone: '(123) 456-7893', status: 'active', revenue: '$120K' },
-  ];
+  const handleRowClick = (customer: Customer) => {
+    console.log('Clicked customer:', customer);
+  };
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">👥 Khách hàng</h1>
-          <p className="text-gray-600 mt-1">Quản lý tất cả khách hàng của bạn</p>
+          <h1 className="text-3xl font-bold text-gray-900">👥 Quản Lý Khách Hàng</h1>
+          <p className="text-gray-600 mt-2">Quản lý danh sách khách hàng của bạn</p>
         </div>
-        <button className="mt-4 md:mt-0 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
-          + Thêm khách hàng
+        <button className="mt-4 sm:mt-0 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
+          + Thêm Khách Hàng
         </button>
       </div>
 
-      {/* Filters Card */}
-      <div className="bg-white rounded-lg shadow-md border border-gray-100 p-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <input
-            type="text"
-            placeholder="Tìm kiếm khách hàng..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-          />
-          <select className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
-            <option>Tất cả trạng thái</option>
-            <option>Đang hoạt động</option>
-            <option>Tiềm năng</option>
-            <option>Không hoạt động</option>
-          </select>
-          <input
-            type="text"
-            placeholder="Tìm kiếm theo email..."
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-          />
-          <button className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors font-medium">
-            🔍 Tìm kiếm
-          </button>
-        </div>
-      </div>
-
-      {/* Customers Table */}
-      <div className="bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
-              <tr>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Tên khách hàng</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Email</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Điện thoại</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Trạng thái</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Doanh thu</th>
-                <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">Hành động</th>
-              </tr>
-            </thead>
-            <tbody>
-              {customers.map((customer) => (
-                <tr key={customer.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium text-gray-900">{customer.name}</td>
-                  <td className="px-6 py-4 text-gray-600">{customer.email}</td>
-                  <td className="px-6 py-4 text-gray-600">{customer.phone}</td>
-                  <td className="px-6 py-4">
-                    <span
-                      className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-                        customer.status === 'active'
-                          ? 'bg-green-100 text-green-800'
-                          : 'bg-yellow-100 text-yellow-800'
-                      }`}
-                    >
-                      {customer.status === 'active' ? 'Đang hoạt động' : 'Tiềm năng'}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 font-semibold text-gray-900">{customer.revenue}</td>
-                  <td className="px-6 py-4 text-center">
-                    <div className="flex justify-center gap-2">
-                      <button className="px-3 py-1 text-blue-600 hover:text-blue-900 font-medium text-sm">✎ Sửa</button>
-                      <button className="px-3 py-1 text-red-600 hover:text-red-900 font-medium text-sm">✕ Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Pagination */}
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-600">Hiển thị 1 đến 4 của 4 kết quả</p>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50">← Trước</button>
-          <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50">Sau →</button>
-        </div>
-      </div>
+      <DataTable<Customer>
+        data={sampleData}
+        columns={columns}
+        pageSize={10}
+        enableSearch={true}
+        enableSorting={true}
+        enablePagination={true}
+        searchPlaceholder="Tìm kiếm theo tên, email, điện thoại..."
+        onRowClick={handleRowClick}
+      />
     </div>
   );
 }

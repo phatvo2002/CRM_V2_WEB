@@ -18,15 +18,66 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Khôi phục user từ localStorage khi component mount
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch {
-        localStorage.removeItem('user');
+    const restoreUser = () => {
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        try {
+          setUser(JSON.parse(storedUser));
+        } catch {
+          localStorage.removeItem('user');
+          setUser(null);
+        }
+      } else {
+        setUser(null);
       }
-    }
-    setIsLoading(false);
+      setIsLoading(false);
+    };
+
+    restoreUser();
+
+    // Lắng nghe custom auth:login event
+    const handleAuthLogin = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      const userData = customEvent.detail?.user;
+      if (userData) {
+        setUser(userData);
+      } else {
+        // Fallback: read từ localStorage
+        const storedUser = localStorage.getItem('user');
+        if (storedUser) {
+          try {
+            setUser(JSON.parse(storedUser));
+          } catch {
+            setUser(null);
+          }
+        }
+      }
+    };
+
+    // Lắng nghe thay đổi storage từ tab khác
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'user' || e.key === 'token') {
+        if (e.newValue) {
+          if (e.key === 'user') {
+            try {
+              setUser(JSON.parse(e.newValue));
+            } catch {
+              setUser(null);
+            }
+          }
+        } else {
+          setUser(null);
+        }
+      }
+    };
+
+    window.addEventListener('auth:login', handleAuthLogin);
+    window.addEventListener('storage', handleStorageChange);
+    
+    return () => {
+      window.removeEventListener('auth:login', handleAuthLogin);
+      window.removeEventListener('storage', handleStorageChange);
+    };
   }, []);
 
   const logout = () => {

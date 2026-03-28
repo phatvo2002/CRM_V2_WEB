@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { authService } from '@/utils/services/authService';
-import Button from '@/components/Button';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 
@@ -16,12 +15,6 @@ export default function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
-
-  useEffect(() => {
-    if (authService.isAuthenticated()) {
-      router.push('/dashboard');
-    }
-  }, [router]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -51,7 +44,12 @@ export default function LoginForm() {
 
       if (response.success) {
         toast.success('Đăng nhập thành công!');
-        router.push('/dashboard');
+        // Emit custom event để AuthContext update user
+        window.dispatchEvent(new CustomEvent('auth:login', { detail: response.data }));
+        // Wait a bit để context update
+        setTimeout(() => {
+          router.push('/dashboard');
+        }, 100);
       } else {
         setError(response.error || 'Đăng nhập thất bại');
         toast.error(response.error || 'Đăng nhập thất bại');
@@ -67,11 +65,12 @@ export default function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-md space-y-6">
+    <form onSubmit={handleSubmit} className="w-full space-y-5">
+      {/* Email Field */}
       <div>
         <label
           htmlFor="email"
-          className="block text-sm font-medium text-gray-700 mb-2"
+          className="block text-sm font-semibold text-gray-900 mb-2"
         >
           Email
         </label>
@@ -82,18 +81,27 @@ export default function LoginForm() {
           value={formData.email}
           onChange={handleChange}
           placeholder="your@email.com"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+          className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition bg-gray-50 focus:bg-white"
           disabled={loading}
         />
       </div>
 
+      {/* Password Field */}
       <div>
-        <label
-          htmlFor="password"
-          className="block text-sm font-medium text-gray-700 mb-2"
-        >
-          Mật khẩu
-        </label>
+        <div className="flex items-center justify-between mb-2">
+          <label
+            htmlFor="password"
+            className="block text-sm font-semibold text-gray-900"
+          >
+            Mật khẩu
+          </label>
+          <a
+            href="#"
+            className="text-xs text-blue-600 hover:text-blue-700 font-medium"
+          >
+            Quên mật khẩu?
+          </a>
+        </div>
         <input
           id="password"
           name="password"
@@ -101,28 +109,47 @@ export default function LoginForm() {
           value={formData.password}
           onChange={handleChange}
           placeholder="••••••••"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+          className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition bg-gray-50 focus:bg-white"
           disabled={loading}
         />
       </div>
 
+      {/* Error Message */}
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-          {error}
+        <div className="flex items-start gap-3 bg-red-50 border border-red-200 px-4 py-3 rounded-lg">
+          <svg
+            className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              fillRule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+              clipRule="evenodd"
+            />
+          </svg>
+          <span className="text-sm text-red-700 font-medium">{error}</span>
         </div>
       )}
 
-      <Button
+      {/* Submit Button */}
+      <button
         type="submit"
-        variant="primary"
-        size="lg"
-        isLoading={loading}
-        className="w-full"
+        disabled={loading}
+        className="w-full px-4 py-2.5 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 outline-none"
       >
-        {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
-      </Button>
+        {loading ? (
+          <div className="flex items-center justify-center gap-2">
+            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            Đang đăng nhập...
+          </div>
+        ) : (
+          'Đăng nhập'
+        )}
+      </button>
 
-      <p className="text-center text-sm text-gray-600">
+      {/* Helper Text */}
+      <p className="text-center text-xs text-gray-600">
         Demo: Sử dụng bất kì email/password để đăng nhập
       </p>
     </form>

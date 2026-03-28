@@ -48,7 +48,7 @@ export default function Sidebar() {
 
   const renderMenuItems = (items: MenuItem[], isSubmenu = false) => {
     return (
-      <ul className={`space-y-2 ${isSubmenu ? 'pl-4 border-l border-blue-500' : ''}`}>
+      <ul className={`space-y-2 ${isSubmenu ? 'pl-4 border-l border-blue-400' : ''}`}>
         {items.map((item) => {
           const hasSubmenu = item.submenu && item.submenu.length > 0;
           const isExpanded = expandedMenus.includes(item.label);
@@ -61,8 +61,8 @@ export default function Sidebar() {
                   onClick={() => toggleSubmenu(item.label)}
                   className={`w-full flex items-center gap-3 px-3 md:px-4 py-3 rounded-lg transition-all duration-200 justify-between ${
                     isExpanded
-                      ? 'bg-blue-600 text-white'
-                      : 'text-blue-100 hover:bg-blue-600 hover:text-white'
+                      ? 'bg-blue-50 text-blue-600 border-l-4 border-blue-500'
+                      : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                   }`}
                   title={!isOpen ? item.label : ''}
                 >
@@ -91,8 +91,8 @@ export default function Sidebar() {
                   title={!isOpen ? item.label : ''}
                   className={`flex items-center gap-3 px-3 md:px-4 py-3 rounded-lg transition-all duration-200 justify-center md:justify-start ${
                     isItemActive
-                      ? 'bg-blue-500 text-white shadow-md'
-                      : 'text-blue-100 hover:bg-blue-600 hover:text-white'
+                      ? 'bg-blue-50 text-blue-600 border-l-4 border-blue-500 shadow-sm'
+                      : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                   }`}
                 >
                   <span className="text-xl">{item.icon}</span>
@@ -125,19 +125,19 @@ export default function Sidebar() {
       <aside
         className={`${
           isOpen ? 'w-64' : 'w-20'
-        } bg-gradient-to-b from-blue-700 to-blue-900 text-white shadow-lg transition-all duration-300 flex flex-col h-screen fixed md:static z-40`}
+        } bg-white border-r border-gray-200 text-gray-900 shadow-sm transition-all duration-300 flex flex-col h-screen fixed md:static z-40`}
       >
         {/* Logo Section */}
-        <div className="p-6 border-b border-blue-600 flex items-center justify-between">
+        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
           {isOpen && (
             <div>
-              <h1 className="text-2xl font-bold">CRM V2</h1>
-              <p className="text-blue-200 text-xs mt-1">Quản lý CRM</p>
+              <h1 className="text-2xl font-bold text-gray-900">CRM V2</h1>
+              <p className="text-gray-600 text-xs mt-1">Quản lý CRM</p>
             </div>
           )}
           <button
             onClick={toggleSidebar}
-            className="p-2 hover:bg-blue-600 rounded-lg transition-colors flex-shrink-0"
+            className="p-2 hover:bg-gray-100 text-gray-700 rounded-lg transition-colors flex-shrink-0"
             title={isOpen ? 'Ẩn sidebar' : 'Hiện sidebar'}
           >
             {isOpen ? '✕' : '☰'}
@@ -150,8 +150,8 @@ export default function Sidebar() {
         </nav>
 
         {/* Footer Section */}
-        <div className="p-2 md:p-4 border-t border-blue-600">
-          <p className={`text-xs text-blue-200 text-center ${!isOpen && 'hidden'}`}>
+        <div className="p-2 md:p-4 border-t border-gray-200">
+          <p className={`text-xs text-gray-500 text-center ${!isOpen && 'hidden'}`}>
             © 2026 CRM V2
           </p>
         </div>
