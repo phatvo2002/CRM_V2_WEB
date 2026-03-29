@@ -3,308 +3,421 @@
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
 
+/* ── Tiny icon helpers ── */
+function TrendUpIcon() {
+  return (
+    <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+      <polyline points="17 6 23 6 23 12" />
+    </svg>
+  );
+}
+function UsersIcon() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  );
+}
+function BriefcaseIcon() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+    </svg>
+  );
+}
+function CheckSquareIcon() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+    </svg>
+  );
+}
+function DollarSignIcon() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    </svg>
+  );
+}
+function ArrowRightIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+    </svg>
+  );
+}
+function PlusIcon() {
+  return (
+    <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+  );
+}
+
 export default function DashboardPage() {
   const { user } = useAuth();
 
   const stats = [
-    { 
-      label: 'Tổng khách hàng', 
-      value: '124', 
-      icon: '👥', 
-      color: 'from-blue-400 to-blue-600',
-      change: '+12 tuần này' 
+    {
+      label: 'Tổng khách hàng',
+      value: '124',
+      icon: <UsersIcon />,
+      iconBg: 'rgba(0,130,60,0.10)',
+      iconColor: '#00823C',
+      change: '+12',
+      changeLabel: 'tuần này',
+      positive: true,
+      border: 'stat-card-primary',
     },
-    { 
-      label: 'Cơ hội kinh doanh', 
-      value: '28', 
-      icon: '💼', 
-      color: 'from-green-400 to-green-600',
-      change: '+5 tuần này' 
+    {
+      label: 'Cơ hội kinh doanh',
+      value: '28',
+      icon: <BriefcaseIcon />,
+      iconBg: 'rgba(59,130,246,0.10)',
+      iconColor: '#2563EB',
+      change: '+5',
+      changeLabel: 'tuần này',
+      positive: true,
+      border: 'stat-card-blue',
     },
-    { 
-      label: 'Nhiệm vụ hôm nay', 
-      value: '12', 
-      icon: '✓', 
-      color: 'from-purple-400 to-purple-600',
-      change: '3 hoàn thành' 
+    {
+      label: 'Nhiệm vụ hôm nay',
+      value: '12',
+      icon: <CheckSquareIcon />,
+      iconBg: 'rgba(139,92,246,0.10)',
+      iconColor: '#7C3AED',
+      change: '3',
+      changeLabel: 'hoàn thành',
+      positive: true,
+      border: 'stat-card-purple',
     },
-    { 
-      label: 'Tổng giá trị giao dịch', 
-      value: '$2.5M', 
-      icon: '💰', 
-      color: 'from-orange-400 to-orange-600',
-      change: '+18% tháng này' 
+    {
+      label: 'Tổng giá trị giao dịch',
+      value: '2.5 tỷ',
+      icon: <DollarSignIcon />,
+      iconBg: 'rgba(245,158,11,0.10)',
+      iconColor: '#D97706',
+      change: '+18%',
+      changeLabel: 'tháng này',
+      positive: true,
+      border: 'stat-card-orange',
     },
   ];
 
   const recentCustomers = [
-    { id: 1, name: 'Công ty A', email: 'contact@companya.com', status: 'active', value: '$50K' },
-    { id: 2, name: 'Công ty B', email: 'contact@companyb.com', status: 'active', value: '$75K' },
-    { id: 3, name: 'Công ty C', email: 'contact@companyc.com', status: 'potential', value: '$30K' },
-    { id: 4, name: 'Công ty D', email: 'contact@companyd.com', status: 'active', value: '$120K' },
+    { id: 1, name: 'Công ty TNHH A', email: 'contact@companya.com', status: 'active', value: '50 triệu', initials: 'CA', color: 'avatar-green' },
+    { id: 2, name: 'Công ty CP B', email: 'contact@companyb.com', status: 'active', value: '75 triệu', initials: 'CB', color: 'avatar-blue' },
+    { id: 3, name: 'Công ty TNHH C', email: 'contact@companyc.com', status: 'potential', value: '30 triệu', initials: 'CC', color: 'avatar-orange' },
+    { id: 4, name: 'Tập đoàn D', email: 'contact@companyd.com', status: 'active', value: '120 triệu', initials: 'TD', color: 'avatar-purple' },
   ];
 
   const recentDeals = [
-    { id: 1, title: 'Project A', customer: 'Công ty A', stage: 'negotiation', value: '$50K', dueDate: '2026-04-15' },
-    { id: 2, title: 'Project B', customer: 'Công ty B', stage: 'proposal', value: '$75K', dueDate: '2026-04-20' },
-    { id: 3, title: 'Project C', customer: 'Công ty C', stage: 'lead', value: '$30K', dueDate: '2026-04-10' },
+    { id: 1, title: 'Dự án phần mềm A', customer: 'Công ty TNHH A', stage: 'negotiation', stageLabel: 'Thương lượng', value: '50 triệu', dueDate: '2026-04-15' },
+    { id: 2, title: 'Gói tư vấn B', customer: 'Công ty CP B', stage: 'proposal', stageLabel: 'Báo giá', value: '75 triệu', dueDate: '2026-04-20' },
+    { id: 3, title: 'Hợp đồng dịch vụ C', customer: 'Công ty TNHH C', stage: 'lead', stageLabel: 'Tiếp cận', value: '30 triệu', dueDate: '2026-04-10' },
   ];
 
   const upcomingTasks = [
-    { id: 1, title: 'Gọi cho khách hàng A', dueDate: '2026-03-29', priority: 'high', status: 'pending' },
-    { id: 2, title: 'Gửi proposal cho Công ty B', dueDate: '2026-03-30', priority: 'medium', status: 'pending' },
-    { id: 3, title: 'Họp với team bán hàng', dueDate: '2026-03-31', priority: 'high', status: 'in-progress' },
-    { id: 4, title: 'Review báo cáo tháng 3', dueDate: '2026-04-01', priority: 'medium', status: 'pending' },
+    { id: 1, title: 'Gọi điện khách hàng A', dueDate: '29/03/2026', priority: 'high', priorityLabel: 'Quan trọng', status: 'pending' },
+    { id: 2, title: 'Gửi báo giá Công ty B', dueDate: '30/03/2026', priority: 'medium', priorityLabel: 'Bình thường', status: 'pending' },
+    { id: 3, title: 'Họp team bán hàng', dueDate: '31/03/2026', priority: 'high', priorityLabel: 'Quan trọng', status: 'in-progress' },
+    { id: 4, title: 'Review báo cáo tháng 3', dueDate: '01/04/2026', priority: 'medium', priorityLabel: 'Bình thường', status: 'pending' },
   ];
 
-  const getStageBadgeColor = (stage: string) => {
-    switch (stage) {
-      case 'lead':
-        return 'bg-blue-100 text-blue-800';
-      case 'proposal':
-        return 'bg-orange-100 text-orange-800';
-      case 'negotiation':
-        return 'bg-purple-100 text-purple-800';
-      case 'won':
-        return 'bg-green-100 text-green-800';
-      case 'lost':
-        return 'bg-red-100 text-red-800';
-      default:
-        return 'bg-gray-100 text-gray-800';
-    }
+  const getStageBadge = (stage: string) => {
+    const map: Record<string, string> = {
+      lead: 'badge-info',
+      proposal: 'badge-warning',
+      negotiation: 'badge-purple',
+      won: 'badge-success',
+      lost: 'badge-danger',
+    };
+    return map[stage] || 'badge-neutral';
   };
 
-  const getPriorityBadgeColor = (priority: string) => {
-    switch (priority) {
-      case 'high':
-        return 'bg-red-100 text-red-800';
-      case 'medium':
-        return 'bg-yellow-100 text-yellow-800';
-      case 'low':
-        return 'bg-green-100 text-green-800';
-      default:
-        return 'bg-gray-100 text-gray-800';
-    }
+  const getPriorityBadge = (p: string) => p === 'high' ? 'badge-danger' : p === 'medium' ? 'badge-warning' : 'badge-success';
+
+  const getStatusStyle = (s: string) => {
+    if (s === 'in-progress') return { color: '#2563EB', label: '⟳ Đang làm' };
+    if (s === 'completed') return { color: '#15803D', label: '✓ Hoàn thành' };
+    return { color: 'var(--color-text-muted)', label: '○ Chờ xử lý' };
   };
+
+  const monthlyData = [
+    { month: 'Tháng 1', value: 65, formatted: '650 triệu' },
+    { month: 'Tháng 2', value: 78, formatted: '780 triệu' },
+    { month: 'Tháng 3', value: 84, formatted: '840 triệu' },
+  ];
+
+  const pipelineData = [
+    { stage: 'Lead', count: 24, pct: 35, color: '#3B82F6' },
+    { stage: 'Báo giá', count: 16, pct: 24, color: '#F59E0B' },
+    { stage: 'Thương lượng', count: 12, pct: 18, color: '#8B5CF6' },
+    { stage: 'Thắng', count: 68, pct: 100, color: '#00823C' },
+  ];
+
+  const today = new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
-    <div className="space-y-8">
-      {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-purple-600 text-white rounded-lg p-8 shadow-lg">
-        <h1 className="text-4xl font-bold mb-2">
-          Chào mừng, {user?.name}! 👋
-        </h1>
-        <p className="text-blue-100 text-lg">
-          Hôm nay là {new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-        </p>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+
+      {/* Welcome Banner */}
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #00823C 0%, #00A84F 50%, #059669 100%)',
+          borderRadius: '12px',
+          padding: '24px 28px',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+        className="animate-fadeInUp"
+      >
+        {/* decorative circles */}
+        <div style={{ position: 'absolute', top: '-30px', right: '-30px', width: '160px', height: '160px', background: 'rgba(255,255,255,0.07)', borderRadius: '50%' }} />
+        <div style={{ position: 'absolute', bottom: '-20px', right: '120px', width: '100px', height: '100px', background: 'rgba(255,255,255,0.05)', borderRadius: '50%' }} />
+        <div>
+          <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '12px', fontWeight: 500, marginBottom: '4px' }}>{today}</p>
+          <h1 style={{ color: '#fff', fontSize: '22px', fontWeight: 700, lineHeight: 1.3 }}>
+            Xin chào, <span style={{ color: '#A7F3D0' }}>{user?.name || 'Admin'}</span>! 👋
+          </h1>
+          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '13px', marginTop: '6px' }}>
+            Bạn có <strong style={{ color: '#fff' }}>3 nhiệm vụ</strong> cần hoàn thành hôm nay và <strong style={{ color: '#fff' }}>2 cơ hội</strong> đang chờ phản hồi.
+          </p>
+        </div>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((stat, index) => (
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }} className="stagger">
+        {stats.map((stat, i) => (
           <div
-            key={index}
-            className="bg-white rounded-lg shadow-md border border-gray-100 p-6 hover:shadow-lg transition-shadow"
+            key={i}
+            className={`misa-card misa-card-hover animate-fadeInUp ${stat.border}`}
+            style={{ padding: '18px 20px' }}
           >
-            <div className="flex items-start justify-between mb-4">
-              <div
-                className={`w-12 h-12 bg-gradient-to-br ${stat.color} rounded-lg flex items-center justify-center text-2xl`}
-              >
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '14px' }}>
+              <div style={{
+                width: '40px', height: '40px',
+                borderRadius: '10px',
+                background: stat.iconBg,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                color: stat.iconColor,
+              }}>
                 {stat.icon}
               </div>
-              <span className="text-sm text-green-600 font-semibold">{stat.change}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '3px', fontSize: '12px', fontWeight: 600, color: '#16A34A' }}>
+                <TrendUpIcon /> {stat.change}
+              </span>
             </div>
-            <p className="text-gray-600 text-sm font-medium mb-1">{stat.label}</p>
-            <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
+            <p style={{ fontSize: '11.5px', color: 'var(--color-text-muted)', fontWeight: 500, marginBottom: '4px' }}>{stat.label}</p>
+            <p style={{ fontSize: '24px', fontWeight: 800, color: 'var(--color-text-primary)', lineHeight: 1 }}>{stat.value}</p>
+            <p style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginTop: '4px' }}>{stat.changeLabel}</p>
           </div>
         ))}
       </div>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Quick Actions */}
-        <div className="lg:col-span-1">
-          <div className="bg-white rounded-lg shadow-md border border-gray-100 p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">⚡ Hành động nhanh</h3>
-            <div className="space-y-3">
+      {/* Row 2: Quick actions + Customers table */}
+      <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: '16px', alignItems: 'start' }}>
+        {/* Quick actions */}
+        <div className="misa-card animate-fadeInUp" style={{ padding: '16px' }}>
+          <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '12px' }}>Hành động nhanh</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {[
+              { href: '/customers', label: 'Thêm khách hàng', color: '#00823C', bg: '#E8F5ED' },
+              { href: '/deals', label: 'Tạo cơ hội mới', color: '#2563EB', bg: '#EFF6FF' },
+              { href: '/tasks', label: 'Thêm nhiệm vụ', color: '#7C3AED', bg: '#F5F3FF' },
+            ].map(action => (
               <Link
-                href="/customers"
-                className="block bg-gradient-to-r from-blue-50 to-blue-100 text-blue-900 rounded-lg p-4 hover:from-blue-100 hover:to-blue-200 transition-all font-medium"
+                key={action.href}
+                href={action.href}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '10px 12px',
+                  borderRadius: '8px',
+                  background: action.bg,
+                  color: action.color,
+                  fontSize: '12.5px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  transition: 'opacity 0.15s ease, transform 0.15s ease',
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = '0.85'; (e.currentTarget as HTMLElement).style.transform = 'translateX(3px)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = '1'; (e.currentTarget as HTMLElement).style.transform = 'translateX(0)'; }}
               >
-                + Thêm khách hàng
+                <PlusIcon /> {action.label}
               </Link>
-              <Link
-                href="/deals"
-                className="block bg-gradient-to-r from-green-50 to-green-100 text-green-900 rounded-lg p-4 hover:from-green-100 hover:to-green-200 transition-all font-medium"
-              >
-                + Tạo cơ hội mới
-              </Link>
-              <Link
-                href="/tasks"
-                className="block bg-gradient-to-r from-purple-50 to-purple-100 text-purple-900 rounded-lg p-4 hover:from-purple-100 hover:to-purple-200 transition-all font-medium"
-              >
-                + Thêm nhiệm vụ
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Recent Customers */}
-        <div className="lg:col-span-2">
-          <div className="bg-white rounded-lg shadow-md border border-gray-100 p-6">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-lg font-bold text-gray-900">👥 Khách hàng gần đây</h3>
-              <Link href="/customers" className="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                Xem tất cả →
-              </Link>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-gray-200">
-                    <th className="text-left py-3 px-3 font-semibold text-gray-700">Tên</th>
-                    <th className="text-left py-3 px-3 font-semibold text-gray-700">Email</th>
-                    <th className="text-left py-3 px-3 font-semibold text-gray-700">Trạng thái</th>
-                    <th className="text-right py-3 px-3 font-semibold text-gray-700">Giá trị</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {recentCustomers.map((customer) => (
-                    <tr key={customer.id} className="border-b border-gray-100 hover:bg-gray-50">
-                      <td className="py-3 px-3 font-medium text-gray-900">{customer.name}</td>
-                      <td className="py-3 px-3 text-gray-600">{customer.email}</td>
-                      <td className="py-3 px-3">
-                        <span
-                          className={`inline-block px-2.5 py-1 rounded-full text-xs font-medium ${
-                            customer.status === 'active'
-                              ? 'bg-green-100 text-green-800'
-                              : 'bg-yellow-100 text-yellow-800'
-                          }`}
-                        >
-                          {customer.status === 'active' ? 'Đang hoạt động' : 'Tiềm năng'}
-                        </span>
-                      </td>
-                      <td className="py-3 px-3 text-right font-semibold text-gray-900">{customer.value}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+        {/* Recent customers */}
+        <div className="misa-card animate-fadeInUp" style={{ overflow: 'hidden' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid var(--color-border)' }}>
+            <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-primary)' }}>Khách hàng gần đây</p>
+            <Link href="/customers" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: 600, color: 'var(--color-primary)', textDecoration: 'none' }}>
+              Xem tất cả <ArrowRightIcon />
+            </Link>
           </div>
+          <table className="misa-table">
+            <thead>
+              <tr>
+                <th>Khách hàng</th>
+                <th>Email</th>
+                <th>Trạng thái</th>
+                <th style={{ textAlign: 'right' }}>Giá trị</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recentCustomers.map(c => (
+                <tr key={c.id}>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <div className={`avatar avatar-sm ${c.color}`}>{c.initials}</div>
+                      <span style={{ fontWeight: 600 }}>{c.name}</span>
+                    </div>
+                  </td>
+                  <td style={{ color: 'var(--color-text-secondary)' }}>{c.email}</td>
+                  <td>
+                    <span className={`badge-misa ${c.status === 'active' ? 'badge-success' : 'badge-warning'}`}>
+                      {c.status === 'active' ? 'Đang hoạt động' : 'Tiềm năng'}
+                    </span>
+                  </td>
+                  <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--color-text-primary)' }}>{c.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
 
-      {/* Deals and Tasks Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Deals */}
-        <div className="bg-white rounded-lg shadow-md border border-gray-100 p-6">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="text-lg font-bold text-gray-900">💼 Cơ hội gần đây</h3>
-            <Link href="/deals" className="text-blue-600 hover:text-blue-800 text-sm font-medium">
-              Xem tất cả →
+      {/* Row 3: Deals + Tasks */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+        {/* Deals */}
+        <div className="misa-card animate-fadeInUp" style={{ overflow: 'hidden' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid var(--color-border)' }}>
+            <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-primary)' }}>Cơ hội gần đây</p>
+            <Link href="/deals" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: 600, color: 'var(--color-primary)', textDecoration: 'none' }}>
+              Xem tất cả <ArrowRightIcon />
             </Link>
           </div>
-          <div className="space-y-3">
-            {recentDeals.map((deal) => (
-              <div key={deal.id} className="border border-gray-200 rounded-lg p-4 hover:border-blue-400 hover:bg-blue-50 transition-all">
-                <div className="flex justify-between items-start mb-2">
+          <div style={{ padding: '12px 20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {recentDeals.map(deal => (
+              <div
+                key={deal.id}
+                style={{
+                  padding: '12px 14px',
+                  border: '1px solid var(--color-border)',
+                  borderRadius: '8px',
+                  transition: 'border-color 0.15s, background 0.15s',
+                  cursor: 'pointer',
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-primary)'; (e.currentTarget as HTMLElement).style.background = 'var(--color-primary-50)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-border)'; (e.currentTarget as HTMLElement).style.background = '#fff'; }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
                   <div>
-                    <h4 className="font-semibold text-gray-900">{deal.title}</h4>
-                    <p className="text-sm text-gray-600">{deal.customer}</p>
+                    <p style={{ fontWeight: 600, fontSize: '13px', color: 'var(--color-text-primary)' }}>{deal.title}</p>
+                    <p style={{ fontSize: '11.5px', color: 'var(--color-text-muted)' }}>{deal.customer}</p>
                   </div>
-                  <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getStageBadgeColor(deal.stage)}`}>
-                    {deal.stage}
-                  </span>
+                  <span className={`badge-misa ${getStageBadge(deal.stage)}`}>{deal.stageLabel}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="font-semibold text-gray-900">{deal.value}</span>
-                  <span className="text-gray-500">
-                    Hạn: {new Date(deal.dueDate).toLocaleDateString('vi-VN')}
-                  </span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-primary)' }}>{deal.value}</span>
+                  <span style={{ fontSize: '11.5px', color: 'var(--color-text-muted)' }}>Hạn: {new Date(deal.dueDate).toLocaleDateString('vi-VN')}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Upcoming Tasks */}
-        <div className="bg-white rounded-lg shadow-md border border-gray-100 p-6">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="text-lg font-bold text-gray-900">✓ Nhiệm vụ sắp tới</h3>
-            <Link href="/tasks" className="text-blue-600 hover:text-blue-800 text-sm font-medium">
-              Xem tất cả →
+        {/* Tasks */}
+        <div className="misa-card animate-fadeInUp" style={{ overflow: 'hidden' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid var(--color-border)' }}>
+            <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-primary)' }}>Nhiệm vụ sắp tới</p>
+            <Link href="/tasks" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: 600, color: 'var(--color-primary)', textDecoration: 'none' }}>
+              Xem tất cả <ArrowRightIcon />
             </Link>
           </div>
-          <div className="space-y-3">
-            {upcomingTasks.map((task) => (
-              <div key={task.id} className="border border-gray-200 rounded-lg p-4 hover:border-blue-400 hover:bg-blue-50 transition-all">
-                <div className="flex justify-between items-start mb-2">
-                  <h4 className="font-semibold text-gray-900">{task.title}</h4>
-                  <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getPriorityBadgeColor(task.priority)}`}>
-                    {task.priority === 'high' ? 'Cao' : task.priority === 'medium' ? 'Trung bình' : 'Thấp'}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className={`text-xs font-medium ${task.status === 'completed' ? 'text-green-600' : task.status === 'in-progress' ? 'text-blue-600' : 'text-gray-600'}`}>
-                    {task.status === 'completed' ? '✓ Hoàn thành' : task.status === 'in-progress' ? '⟳ Đang làm' : '◯ Chưa làm'}
-                  </span>
-                  <span className="text-gray-500">
-                    {new Date(task.dueDate).toLocaleDateString('vi-VN')}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Performance Chart Section */}
-      <div className="bg-white rounded-lg shadow-md border border-gray-100 p-6">
-        <h3 className="text-lg font-bold text-gray-900 mb-6">📊 Hiệu suất bán hàng</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Monthly Revenue */}
-          <div>
-            <h4 className="font-semibold text-gray-800 mb-4">Doanh thu theo tháng</h4>
-            <div className="space-y-2">
-              {[
-                { month: 'Tháng 1', value: 65 },
-                { month: 'Tháng 2', value: 78 },
-                { month: 'Tháng 3', value: 84 },
-              ].map((item) => (
-                <div key={item.month} className="flex items-center">
-                  <span className="w-24 text-sm text-gray-600">{item.month}</span>
-                  <div className="flex-1 bg-gray-200 rounded-full h-2">
-                    <div
-                      className="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full"
-                      style={{ width: `${item.value}%` }}
-                    />
+          <div style={{ padding: '12px 20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {upcomingTasks.map(task => {
+              const st = getStatusStyle(task.status);
+              return (
+                <div
+                  key={task.id}
+                  style={{
+                    padding: '12px 14px',
+                    border: '1px solid var(--color-border)',
+                    borderRadius: '8px',
+                    transition: 'border-color 0.15s, background 0.15s',
+                    cursor: 'pointer',
+                  }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-primary)'; (e.currentTarget as HTMLElement).style.background = 'var(--color-primary-50)'; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-border)'; (e.currentTarget as HTMLElement).style.background = '#fff'; }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
+                    <p style={{ fontWeight: 600, fontSize: '13px', color: 'var(--color-text-primary)' }}>{task.title}</p>
+                    <span className={`badge-misa ${getPriorityBadge(task.priority)}`}>{task.priorityLabel}</span>
                   </div>
-                  <span className="w-12 text-right text-sm font-semibold text-gray-900">{item.value}%</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontSize: '11.5px', fontWeight: 500, color: st.color }}>{st.label}</span>
+                    <span style={{ fontSize: '11.5px', color: 'var(--color-text-muted)' }}>{task.dueDate}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Row 4: Performance */}
+      <div className="misa-card animate-fadeInUp" style={{ padding: '20px 24px' }}>
+        <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '20px' }}>📊 Hiệu suất bán hàng</p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+          {/* Monthly revenue bars */}
+          <div>
+            <p style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Doanh thu theo tháng</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {monthlyData.map(item => (
+                <div key={item.month}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
+                    <span style={{ fontSize: '12.5px', color: 'var(--color-text-secondary)', fontWeight: 500 }}>{item.month}</span>
+                    <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--color-text-primary)' }}>{item.formatted}</span>
+                  </div>
+                  <div className="progress-bar-track">
+                    <div className="progress-bar-fill" style={{ width: `${item.value}%`, background: 'linear-gradient(90deg, var(--color-primary), var(--color-primary-light))' }} />
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Deal Pipeline */}
+          {/* Pipeline */}
           <div>
-            <h4 className="font-semibold text-gray-800 mb-4">Pipeline bán hàng</h4>
-            <div className="space-y-2">
-              {[
-                { stage: 'Lead', count: 24, color: 'from-blue-400 to-blue-500' },
-                { stage: 'Proposal', count: 16, color: 'from-orange-400 to-orange-500' },
-                { stage: 'Negotiation', count: 12, color: 'from-purple-400 to-purple-500' },
-                { stage: 'Won', count: 68, color: 'from-green-400 to-green-500' },
-              ].map((item) => (
-                <div key={item.stage} className="flex items-center">
-                  <span className="w-24 text-sm text-gray-600">{item.stage}</span>
-                  <div className={`flex-1 bg-gradient-to-r ${item.color} rounded-full h-3`} />
-                  <span className="w-12 text-right text-sm font-semibold text-gray-900">{item.count}</span>
+            <p style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Pipeline bán hàng</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {pipelineData.map(item => (
+                <div key={item.stage}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: item.color }} />
+                      <span style={{ fontSize: '12.5px', color: 'var(--color-text-secondary)', fontWeight: 500 }}>{item.stage}</span>
+                    </div>
+                    <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--color-text-primary)' }}>{item.count} deals</span>
+                  </div>
+                  <div className="progress-bar-track">
+                    <div className="progress-bar-fill" style={{ width: `${item.pct}%`, background: item.color }} />
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </div>
       </div>
+
     </div>
   );
 }

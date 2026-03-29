@@ -3,8 +3,8 @@ import '@/styles/globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
-  title: 'CRM V2',
-  description: 'Customer Relationship Management System',
+  title: 'CRM V2 — Hệ thống quản lý khách hàng',
+  description: 'Hệ thống quản lý quan hệ khách hàng toàn diện, hiện đại và thân thiện',
   icons: {
     icon: '/favicon.ico',
   },
@@ -16,12 +16,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <body>
         <AuthProvider>
-          <div className="min-h-screen bg-gray-50">
-            {children}
-          </div>
+          {children}
         </AuthProvider>
       </body>
     </html>
